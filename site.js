@@ -8,17 +8,17 @@
  * ===================================================================== */
 
 const LOGOS = {
-  سمسا: 'assets/logos/smsa.png',
-  أرامكس: 'assets/logos/aramex.png',
-  'J&T': 'assets/logos/jt.png',
-  سبل: 'assets/logos/spl.png',
-  ناقل: 'assets/logos/naqel.png',
-  'ريد بوكس': 'assets/logos/redbox.png',
-  سلة: 'assets/logos/salla.png',
-  زد: 'assets/logos/zid.png',
-  Shopify: 'assets/logos/shopify.png',
-  WooCommerce: 'assets/logos/woocommerce.png',
-  OpenCart: 'assets/logos/opencart.png',
+  سمسا: 'smsa.png',
+  أرامكس: 'aramex.png',
+  'J&T': 'jt.png',
+  سبل: 'spl.png',
+  ناقل: 'naqel.png',
+  'ريد بوكس': 'redbox.png',
+  سلة: 'salla.png',
+  زد: 'zid.png',
+  Shopify: 'shopify.png',
+  WooCommerce: 'woocommerce.png',
+  OpenCart: 'opencart.png',
 };
 
 const PLATFORMS = ['سلة', 'زد', 'Shopify', 'WooCommerce', 'OpenCart'];
@@ -150,11 +150,11 @@ const LICENSES = [
 
 /** شعارات الجهات — عرض تجريبي، لا تُستخدم رسمياً قبل الحصول على الاعتماد */
 const ACCREDITATIONS = [
-  { name: 'وزارة التجارة', src: 'assets/accreditations/moc.webp' },
-  { name: 'وزارة الاتصالات وتقنية المعلومات', src: 'assets/accreditations/mcit.webp' },
-  { name: 'مجلس التجارة الإلكترونية', src: 'assets/accreditations/ecc.webp' },
-  { name: 'معروف', src: 'assets/accreditations/maroof.webp' },
-  { name: 'رؤية المملكة 2030', src: 'assets/accreditations/v2030.webp' },
+  { name: 'وزارة التجارة', src: 'moc.webp' },
+  { name: 'وزارة الاتصالات وتقنية المعلومات', src: 'mcit.webp' },
+  { name: 'مجلس التجارة الإلكترونية', src: 'ecc.webp' },
+  { name: 'معروف', src: 'maroof.webp' },
+  { name: 'رؤية المملكة 2030', src: 'v2030.webp' },
 ];
 
 /* =====================================================================
