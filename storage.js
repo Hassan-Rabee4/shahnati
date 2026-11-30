@@ -6,14 +6,14 @@
  * في النسخة الفعلية تُحفظ في قاعدة بيانات PostgreSQL على الخادم (انظر database/schema.sql).
  */
 
-const STORAGE_KEY = 'shahnati_db_v2';
+const STORAGE_KEY = 'shahnati_db_v3';
 let lastSavedAt = null;
 let isResetting = false; // يمنع إعادة الحفظ أثناء إعادة الضبط
 
 /** كل البيانات القابلة للحفظ في كائن واحد */
 function snapshot() {
   return {
-    version: 1,
+    version: 3,
     savedAt: new Date().toISOString(),
     awbSequence,
     users: USERS,
@@ -21,6 +21,15 @@ function snapshot() {
     orders,
     shipments,
     ledger,
+    warehouses,
+    products,
+    stockMovements,
+    tickets,
+    notifications,
+    automations,
+    customRules,
+    rewards,
+    disabledCarriers: [...disabledCarriers],
     // من الشركات والمتاجر نحفظ ما يتغير فقط
     carriers: CARRIERS.map(({ id, margin, active }) => ({ id, margin, active })),
     stores: STORES.map(({ name, connected }) => ({ name, connected })),
@@ -52,6 +61,19 @@ function loadData() {
     replaceArray(shipments, data.shipments);
     replaceArray(ledger, data.ledger);
     orders = data.orders;
+    // مصفوفات النسخة 3 (قد لا توجد في بيانات أقدم)
+    const arrays = {
+      warehouses,
+      products,
+      stockMovements,
+      tickets,
+      notifications,
+      automations,
+      customRules,
+    };
+    Object.entries(arrays).forEach(([key, target]) => data[key] && replaceArray(target, data[key]));
+    if (data.rewards) Object.assign(rewards, data.rewards);
+    (data.disabledCarriers || []).forEach(id => disabledCarriers.add(id));
     awbSequence = data.awbSequence;
 
     data.carriers.forEach(saved => {

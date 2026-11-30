@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>شحنتي – نموذج أولي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <header class="site">
+      <div class="hd">
+        <a class="logo" href="#home">
+          <i>
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#fff"
+              stroke-width="2"
+              stroke-linejoin="round"
+            >
+              <path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" />
+              <path d="M3 7.5 12 12l9-4.5M12 12v9M7.5 5.2l9 4.6" />
+            </svg>
+          </i>
+          شحنتي
+        </a>
+        <nav id="nav">
+          <a href="#home">الرئيسية</a>
+          <a href="#calc">حاسبة الأسعار</a>
+          <a href="#track">تتبع شحنتك</a>
+          <button class="navb ask" data-open-ai>✨ اسأل AI</button>
+          <a id="dashLink" href="#login" hidden>لوحتي</a>
+        </nav>
+        <div class="hdb" id="hdb"></div>
+      </div>
+    </header>
+
+    <!-- ============ الرئيسية ============ -->
+    <section id="v-home" hidden>
+      <div class="hero">
+        <div class="hc">
+          <span class="pill">
+            <b>جديد</b>
+            منصة الشحن الموحّدة للمتاجر السعودية
+          </span>
+          <h1 class="big">
+            كل شركات الشحن
+            <br />
+            في
+            <em>لوحة واحدة</em>
+          </h1>
+          <p class="lead">
+            اربط متجرك، قارن الأسعار لحظياً، أصدر البوليصة بضغطة، وتابع كل شحناتك ومرتجعاتك من مكان واحد.
+          </p>
+          <div class="ctas">
+            <a class="btn lime" href="#register">ابدأ مجاناً</a>
+            <button class="btn ghost" data-book-demo>احجز عرضاً توضيحياً</button>
+          </div>
+          <div class="trust">
+            <span>بدون رسوم اشتراك</span>
+            <span>بدون التزام</span>
+            <span>ادفع لكل شحنة فقط</span>
+          </div>
+        </div>
+        <div class="stage" aria-hidden="true">
+          <div class="win">
+            <div class="wbar">
+              <i></i>
+              <i></i>
+              <i></i>
+              <span>app.shahnati.sa</span>
+            </div>
+            <div class="wbody" id="hwin"><!-- يُرسم من home.js --></div>
+          </div>
+          <div class="fl1">
+            <div class="mini">SH7020413 · المدينة المنورة</div>
+            <b id="heroSt">خرجت للتوصيل</b>
+            <div class="st" id="heroBar">
+              <i class="d"></i>
+              <i class="d"></i>
+              <i class="d"></i>
+              <i class="d"></i>
+              <i></i>
+            </div>
+            <div class="mini">يصل العميل رابط التتبع تلقائياً</div>
+          </div>
+          <div class="fl2">
+            <b>بوليصة جاهزة</b>
+            <div id="heroBc"></div>
+            <div class="mini" id="heroAwb" style="text-align: center; direction: ltr; letter-spacing: 2px">
+              SH7020501
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trusted">
+        <span>معتمد ومسجّل لدى</span>
+        <div id="trustLogos"></div>
+      </div>
+
+      <div class="marq">
+        <p>نعمل مع أشهر شركات الشحن ومنصات التجارة الإلكترونية</p>
+        <div class="mt" id="marq"></div>
+      </div>
+
+      <div class="stats">
+        <div class="wrap sgr">
+          <div>
+            <b data-count="6">0</b>
+            <span>شركات شحن في لوحة واحدة</span>
+          </div>
+          <div>
+            <b data-count="5">0</b>
+            <span>منصات متاجر قابلة للربط</span>
+          </div>
+          <div>
+            <b data-count="11">0</b>
+            <span>مدينة في حاسبة الأسعار</span>
+          </div>
+          <div>
+            <b data-count="1">0</b>
+            <span>حساب واحد لكل شحناتك</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="wrap">
+          <div class="sh">
+            <h2 class="h2">كل ما يحتاجه متجرك للشحن</h2>
+            <p>أدوات مصممة للتاجر السعودي، من أول طلب إلى آخر مرتجع.</p>
+          </div>
+          <div class="feat" id="feat"></div>
+        </div>
+      </div>
+
+      <div class="sec alt">
+        <div class="wrap">
+          <div class="sh">
+            <h2 class="h2">ابدأ الشحن في 4 خطوات</h2>
+            <p>من التسجيل إلى أول شحنة في دقائق.</p>
+          </div>
+          <div class="stepsI">
+            <div class="stabs" role="tablist" id="stabs"></div>
+            <div class="sviz" id="sviz" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="wrap">
+          <div class="sh">
+            <h2 class="h2">احسب سعر شحنتك الآن</h2>
+            <p>غيّر المدينة والوزن وشاهد الأسعار تتحرك مباشرة.</p>
+          </div>
+          <div class="lcalc">
+            <div class="lcin">
+              <span class="lab">مدينة الوجهة</span>
+              <div class="cchips" id="hcity" role="radiogroup" aria-label="مدينة الوجهة"></div>
+              <label class="lab" for="hw">
+                الوزن
+                <b id="hwv" class="n">1 كجم</b>
+              </label>
+              <input type="range" id="hw" min="0.5" max="10" step="0.5" value="1" class="rng" />
+              <div class="row" style="justify-content: space-between; margin-top: 6px">
+                <span class="lab" style="margin: 0">الدفع عند الاستلام</span>
+                <button
+                  class="sw"
+                  role="switch"
+                  aria-checked="false"
+                  id="hcod"
+                  aria-label="الدفع عند الاستلام"
+                >
+                  <i></i>
+                </button>
+              </div>
+              <a class="btn pri" href="#register" style="width: 100%; margin-top: 18px">
+                سجّل واشحن بهذه الأسعار
+              </a>
+            </div>
+            <div class="lcout" id="lcout"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec alt">
+        <div class="wrap">
+          <div class="sh">
+            <h2 class="h2" id="licSec">التراخيص والاعتمادات</h2>
+            <p>منصة سعودية مرخّصة، وبياناتنا الرسمية متاحة للتحقق.</p>
+          </div>
+          <div class="lic" id="lic"></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="wrap">
+          <div class="sh">
+            <h2 class="h2" id="plansSec">باقات تناسب حجم متجرك</h2>
+            <p>ابدأ مجاناً وارتقِ عندما تكبر شحناتك.</p>
+            <div class="seg bill" id="bill">
+              <button data-billing="monthly" aria-pressed="true">شهري</button>
+              <button data-billing="yearly" aria-pressed="false">
+                سنوي
+                <small>وفّر شهرين</small>
+              </button>
+            </div>
+          </div>
+          <div class="plans" id="homePlans"></div>
+        </div>
+      </div>
+
+      <div class="sec alt">
+        <div class="wrap">
+          <div class="sh"><h2 class="h2">أسئلة شائعة</h2></div>
+          <div class="faq">
+            <details open>
+              <summary>كيف تعمل المنصة؟</summary>
+              <p>
+                تسجّل وتربط متجرك فتظهر طلباتك تلقائياً. تختار شركة الشحن من قائمة مقارنة بالأسعار والمدد، ثم
+                نصدر البوليصة ونرسل البيانات لشركة الشحن مباشرة.
+              </p>
+            </details>
+            <details>
+              <summary>كيف يُحسب سعر الشحن؟</summary>
+              <p>
+                حسب الوزن ومدينة الوجهة وشركة الشحن. جرّب
+                <a href="#calc">حاسبة الأسعار</a>
+                لمعرفة السعر قبل التسجيل.
+              </p>
+            </details>
+            <details>
+              <summary>هل تدعمون الدفع عند الاستلام؟</summary>
+              <p>نعم مع الشركات التي توفره، وتُحوَّل المبالغ المحصّلة إلى محفظتك في المنصة.</p>
+            </details>
+            <details>
+              <summary>هل يوجد شحن دولي؟</summary>
+              <p>نبدأ داخل السعودية، والتوسع لدول الخليج ضمن المرحلة التالية.</p>
+            </details>
+            <details>
+              <summary>كيف يتابع عميلي طلبه؟</summary>
+              <p>
+                يصله رابط تتبع تلقائي، أو يدخل رقم الشحنة في صفحة
+                <a href="#track">تتبع شحنتك</a>
+                .
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap" style="padding: 0 max(4vw, 16px)">
+        <div class="cta">
+          <h2 class="h2">جاهز توفّر على شحناتك؟</h2>
+          <p>أنشئ حسابك مجاناً وابدأ أول شحنة اليوم.</p>
+          <div class="ctas">
+            <a class="btn lime" href="#register">أنشئ حسابك مجاناً</a>
+            <a class="btn ghost" href="#calc">احسب السعر</a>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="fg">
+          <div>
+            <a class="logo" href="#home" style="color: #fff; padding: 0">
+              <i>
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" />
+                  <path d="M3 7.5 12 12l9-4.5M12 12v9" />
+                </svg>
+              </i>
+              شحنتي
+            </a>
+            <p style="max-width: 30em">منصة سعودية تجمع شركات الشحن في مكان واحد للمتاجر الإلكترونية.</p>
+          </div>
+          <div>
+            <h4>المنصة</h4>
+            <a href="#calc">حاسبة الأسعار</a>
+            <a href="#track">تتبع شحنتك</a>
+            <a href="#login">تسجيل الدخول</a>
+            <a href="#register">سجّل متجرك</a>
+          </div>
+          <div>
+            <h4>الشركة</h4>
+            <a href="#home">من نحن</a>
+            <a href="#home">كن شريكاً</a>
+            <a href="#home">سياسة الخصوصية</a>
+            <a href="#home">الشروط والأحكام</a>
+          </div>
+          <div>
+            <h4>تواصل معنا</h4>
+            <span style="display: block; direction: ltr; text-align: right">+966 50 000 0000</span>
+            <span>hello@shahnati.sa</span>
+          </div>
+        </div>
+        <div class="fb">
+          <span>© 2026 شحنتي. جميع الحقوق محفوظة.</span>
+          <span>بيانات وأسعار تجريبية لأغراض العرض</span>
+        </div>
+      </footer>
+    </section>
+
+    <main>
+      <!-- ============ الحاسبة ============ -->
+      <section id="v-calc" hidden>
+        <h1>حاسبة أسعار الشحن</h1>
+        <p class="sub">أدخل بيانات شحنتك وشاهد أسعار كل الشركات فوراً.</p>
+        <div class="grid2">
+          <div class="card">
+            <label class="fl">
+              من مدينة
+              <select id="cFrom"></select>
+            </label>
+            <label class="fl">
+              إلى مدينة
+              <select id="cTo"></select>
+            </label>
+            <label class="fl">
+              الوزن (كجم)
+              <input id="cW" type="number" min="0.5" step="0.5" value="1" />
+            </label>
+            <label class="fl" style="flex-direction: row; align-items: center; gap: 10px">
+              <input id="cCod" type="checkbox" />
+              الدفع عند الاستلام
+            </label>
+          </div>
+          <div class="card">
+            <h2>الأسعار المتاحة</h2>
+            <div id="cRes"></div>
+          </div>
+        </div>
+        <p class="note">أسعار تجريبية لأغراض العرض.</p>
+      </section>
+
+      <!-- ============ الدخول / التسجيل / التحقق ============ -->
+      <section id="v-auth" hidden></section>
+
+      <!-- ============ التتبع ============ -->
+      <section id="v-track" hidden>
+        <div class="trk">
+          <h1>تتبع شحنتك</h1>
+          <p class="sub">صفحة يراها العميل النهائي برابط يصله عبر الرسائل أو واتساب.</p>
+          <form id="tf" class="row" style="justify-content: flex-start; flex-wrap: nowrap">
+            <input id="tn" placeholder="رقم التتبع، مثال SH7020413" style="flex: 1" />
+            <button class="pri" type="submit">تتبع</button>
+          </form>
+          <div id="tres" class="card" style="margin-top: 16px"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ لوحات التحكم ============ -->
+    <section id="v-app" hidden>
+      <div class="shell" id="shell">
+        <aside class="sb" id="side" aria-label="قائمة اللوحة"></aside>
+        <div class="sb-backdrop" id="sbBackdrop"></div>
+        <div class="main">
+          <header class="tb" id="topbar"></header>
+          <div id="pane"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- صندوق بريد تجريبي يظهر عند عدم ضبط خدمة الإيميل -->
+    <div id="demoInbox" hidden></div>
+
+    <div class="modal" id="modal" role="dialog" aria-modal="true"><div id="mbody"></div></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div id="printArea"></div>
+    <div class="fab" id="fab">
+      <div class="fabc ai-chat" id="fabc" hidden>
+        <div class="aic-head">
+          <span class="aic-av">✨</span>
+          <div>
+            <b>مساعد شحنتي</b>
+            <small>يجيبك فوراً عن الأسعار والربط والشحن</small>
+          </div>
+          <button class="x" id="aiClose" aria-label="إغلاق">✕</button>
+        </div>
+        <div class="aic-body" id="aiBody"></div>
+        <div class="aic-sugg" id="aiSugg"></div>
+        <form class="aic-form" id="aiForm">
+          <input id="aiInput" placeholder="اكتب سؤالك..." aria-label="سؤالك" autocomplete="off" />
+          <button class="pri" type="submit" aria-label="إرسال">↑</button>
+        </form>
+      </div>
+      <button id="fabb" aria-label="اسأل مساعد شحنتي" aria-expanded="false">
+        <svg
+          width="26"
+          height="26"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#fff"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z" />
+          <path d="M9 10h.01M12 10h.01M15 10h.01" />
+        </svg>
+      </button>
+    </div>
+    <script src="qrcode.js?v=4"></script>
+    <script src="config.js?v=4"></script>
+    <script src="core.js?v=4"></script>
+    <script src="data.js?v=4"></script>
+    <script src="site.js?v=4"></script>
+    <script src="home.js?v=4"></script>
+    <script src="landing.js?v=4"></script>
+    <script src="track.js?v=4"></script>
+    <script src="mailer.js?v=4"></script>
+    <script src="auth.js?v=4"></script>
+    <script src="storage.js?v=4"></script>
+    <script src="smart.js?v=4"></script>
+    <script src="notify.js?v=4"></script>
+    <script src="dashboard.js?v=4"></script>
+    <script src="wallet.js?v=4"></script>
+    <script src="analytics.js?v=4"></script>
+    <script src="merchant.js?v=4"></script>
+    <script src="pages.js?v=4"></script>
+    <script src="importer.js?v=4"></script>
+    <script src="print.js?v=4"></script>
+    <script src="i18n.js?v=4"></script>
+    <script src="router.js?v=4"></script>
+  </body>
+</html>

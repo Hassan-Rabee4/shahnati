@@ -383,7 +383,7 @@ function enableCardSpotlight() {
 
 function handleHomeClick(event) {
   const target = event.target.closest(
-    '[data-hero-order], #hIssue, [data-step], [data-calc-city], #hcod, [data-billing], #fabb'
+    '[data-hero-order], #hIssue, [data-step], [data-calc-city], #hcod, [data-billing]'
   );
   if (!target) return;
 
@@ -406,10 +406,6 @@ function handleHomeClick(event) {
     homeState.billing = target.dataset.billing;
     renderPlans();
     observeReveal();
-  } else if (target.id === 'fabb') {
-    const card = $('#fabc');
-    card.hidden = !card.hidden;
-    target.setAttribute('aria-expanded', !card.hidden);
   }
 }
 
@@ -424,7 +420,7 @@ function initHomeInteractions() {
   document.addEventListener('click', handleHomeClick);
   addEventListener(
     'scroll',
-    () => document.querySelector('header').classList.toggle('sc', scrollY > 8),
+    () => document.querySelector('header.site').classList.toggle('sc', scrollY > 8),
     { passive: true }
   );
 }

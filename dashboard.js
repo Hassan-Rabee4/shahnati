@@ -39,6 +39,41 @@ const ICONS = {
   chart: '<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/>',
   database:
     '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  calc: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/>',
+  report: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h7M9 9h2"/>',
+  globe:
+    '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  handshake:
+    '<path d="m11 17 2 2a1.5 1.5 0 0 0 2-2"/><path d="m14 14 2.5 2.5a1.5 1.5 0 0 0 2-2L15 11l-3 1-2-2 4-3 5 2 3-1M2 10l3-1 5 2"/><path d="M2 10v7l4 1 5 4"/>',
+  warehouse: '<path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-8h10v8M7 17h10"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  ticket:
+    '<path d="M3 8a2 2 0 0 0 0 4v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 1 0-4V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M14 4v16" stroke-dasharray="2 2"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  collapse: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18M9 10l-2 2 2 2"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  alert:
+    '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+  check: '<path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/>',
+  x: '<circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/>',
+  sync: '<path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 21v-5h5M21 3v5h-5"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  filter: '<path d="M22 3H2l8 9.5V19l4 2v-8.5z"/>',
+  columns: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  more: '<circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/>',
+  print:
+    '<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
 };
 const icon = (name, size = 20) => svgIcon(ICONS[name], size);
 
@@ -74,42 +109,6 @@ const card = (title, link, body) => `
  * صفوف القوائم
  * ===================================================================== */
 
-/** تنبيه العنوان الناقص وزر التصحيح الذكي */
-function addressWarning(order) {
-  const issues = validateOrderAddress(order);
-  if (!issues.length) return '';
-  const action = order.locationRequested
-    ? '<span class="tag">بانتظار تأكيد العميل</span>'
-    : `<button class="ai-btn" data-fix="${order.id}">✨ تصحيح ذكي</button>`;
-  return `
-    <div class="acts">
-      <span class="tag w">⚠ ${issues.length === 1 ? issues[0] : 'العنوان ناقص'}</span>
-      ${action}
-    </div>`;
-}
-
-function orderRow(order, selectable) {
-  const leading = selectable
-    ? `<input type="checkbox" data-order="${order.id}" ${selectedOrderIds.has(order.id) ? 'checked' : ''}
-         aria-label="اختيار ${order.id}">`
-    : `<span class="oi">${icon('box', 18)}</span>`;
-
-  const payment = order.cod
-    ? `<span class="tag w">عند الاستلام</span><span class="m n">${formatSar(order.cod)}</span>`
-    : '<span class="tag">مدفوع</span>';
-
-  return `
-    <label class="it">
-      ${leading}
-      <div>
-        <div class="t">${escapeHtml(order.customer)}</div>
-        <div class="m">${order.city} · ${order.weight} كجم · ${order.id} · ${order.source}</div>
-      </div>
-      <div class="r">${payment}</div>
-      ${addressWarning(order)}
-    </label>`;
-}
-
 /**
  * صف شحنة
  * @param actions  أزرار تظهر أسفل الصف (اختياري)
@@ -143,140 +142,18 @@ function carrierShipmentRow(shipment) {
 }
 
 /* =====================================================================
- * لوحة التاجر
+ * حالة اللوحة
  * ===================================================================== */
 
 const dashboardState = {
   role: '',
   tab: '',
+  collapsed: false,
   filters: { source: '', search: '', carrierView: 'active', sort: 'smart' },
 };
 
-const merchantPanels = {
-  '': () => {
-    const active = shipments.filter(isActive).length;
-    const delivered = shipments.filter(s => s.status === DELIVERED).length;
-    return (
-      pageHeader(
-        'أهلاً، ' + escapeHtml(currentUser.name),
-        'ملخص شحناتك اليوم.',
-        '<a class="btn pri" href="#merchant-orders">اشحن الطلبات</a>'
-      ) +
-      kpiCards([
-        ['hl', orders.length, 'طلبات بانتظار الشحن'],
-        ['', active, 'قيد التوصيل'],
-        ['', delivered, 'تم التوصيل'],
-        ['', formatSar(walletBalance()), 'رصيد المحفظة'],
-      ]) +
-      `<div class="grid2">
-        ${card(
-          'طلبات جديدة',
-          ['#merchant-orders', 'عرض الكل'],
-          `<div class="list">${
-            orders
-              .slice(0, 3)
-              .map(o => orderRow(o, false))
-              .join('') || emptyState('لا توجد طلبات جديدة')
-          }</div>`
-        )}
-        ${card(
-          'آخر الشحنات',
-          ['#merchant-ships', 'عرض الكل'],
-          `<div class="list">${shipments
-            .slice(0, 3)
-            .map(s => shipmentRow(s))
-            .join('')}</div>`
-        )}
-      </div>`
-    );
-  },
-
-  orders: () => {
-    const { source } = dashboardState.filters;
-    const visible = orders.filter(order => !source || order.source === source);
-    const allSelected = visible.length && visible.every(order => selectedOrderIds.has(order.id));
-
-    const sourceFilter = `
-      <select id="srcF" aria-label="تصفية حسب المتجر">
-        <option value="">كل المتاجر</option>
-        ${['سلة', 'زد', 'Shopify'].map(s => `<option ${source === s ? 'selected' : ''}>${s}</option>`).join('')}
-      </select>`;
-
-    const list = visible.length
-      ? `<div class="selall">
-           <label><input type="checkbox" id="allO" ${allSelected ? 'checked' : ''}> تحديد الكل (${visible.length})</label>
-         </div>
-         <div class="list">${visible.map(order => orderRow(order, true)).join('')}</div>`
-      : emptyState('لا توجد طلبات جديدة. ستظهر هنا تلقائياً عند وصولها من متجرك.');
-
-    const actionBar = `
-      <div class="abar" ${selectedOrderIds.size ? '' : 'hidden'}>
-        <span><b>${selectedOrderIds.size}</b> طلب محدد</span>
-        <button id="cmp">قارن الأسعار واشحن</button>
-      </div>`;
-
-    const headerActions = `<div class="dbact"><button id="importBtn">⬆ رفع Excel</button>${sourceFilter}</div>`;
-    return (
-      pageHeader('الطلبات', 'حدد الطلبات ثم قارن أسعار الشحن.', headerActions) + list + actionBar
-    );
-  },
-
-  ships: () => {
-    const query = dashboardState.filters.search;
-    const visible = shipments.filter(
-      s => !query || s.awb.includes(query.toUpperCase()) || s.customer.includes(query)
-    );
-    const actions = s => `
-      <button data-label="${s.awb}">البوليصة</button>
-      <button data-track="${s.awb}">تتبع</button>
-      <button data-message="${s.awb}">رسالة العميل</button>
-      ${s.status === DELIVERED && !s.returned ? `<button data-return="${s.awb}">إنشاء مرتجع</button>` : ''}`;
-
-    return (
-      pageHeader(
-        'الشحنات',
-        'كل شحناتك من كل الشركات في مكان واحد.',
-        '<button id="printToday">🖨 طباعة بوالص اليوم</button>'
-      ) +
-      `<input id="shQ" class="srch" placeholder="ابحث برقم التتبع أو اسم العميل"
-              value="${escapeHtml(query)}" aria-label="بحث">
-       <div class="list">
-         ${visible.map(s => shipmentRow(s, actions(s))).join('') || emptyState('لا توجد شحنات مطابقة')}
-       </div>`
-    );
-  },
-
-  returns: () =>
-    pageHeader(
-      'المرتجعات',
-      'أنشئ المرتجع من صفحة الشحنات بعد التوصيل، ونجدول استلام المندوب من العميل.'
-    ) +
-    `<div class="list">
-      ${
-        shipments
-          .filter(s => s.returned)
-          .map(s => shipmentRow(s))
-          .join('') || emptyState('لا توجد مرتجعات')
-      }
-    </div>`,
-
-  stores: () =>
-    pageHeader('المتاجر المربوطة', 'تُسحب الطلبات من متاجرك تلقائياً كل 5 دقائق.') +
-    `<div class="sgrid">
-      ${STORES.map(
-        (store, i) => `
-        <div class="scard">
-          ${LOGOS[store.name] ? `<img src="${LOGOS[store.name]}" alt="${store.name}">` : `<b>${store.name}</b>`}
-          <span class="tag ${store.connected ? '' : 'w'}">${store.connected ? 'مربوط' : 'غير مربوط'}</span>
-          ${
-            store.connected
-              ? '<span class="note">آخر مزامنة قبل دقيقتين</span>'
-              : `<button class="pri" data-store="${i}">ربط ${store.name}</button>`
-          }
-        </div>`
-      ).join('')}
-    </div>`,
-};
+/** تبويبات لوحة التاجر تُعرّف في merchant.js وpages.js وwallet.js */
+const merchantPanels = {};
 
 /* =====================================================================
  * لوحة الإدارة
@@ -540,40 +417,170 @@ const carrierPanels = {
 };
 
 /* =====================================================================
- * القوائم والرسم
+ * هيكل اللوحة: القائمة الجانبية والشريط العلوي
  * ===================================================================== */
 
-/** التبويبات لكل دور: [رابط التبويب، الاسم، الأيقونة] */
 // prettier-ignore
 const DASHBOARD_MENU = {
-  merchant: [['', 'الرئيسية', 'home'], ['orders', 'الطلبات', 'box'], ['ships', 'الشحنات', 'truck'], ['returns', 'المرتجعات', 'return'], ['wallet', 'المحفظة', 'wallet'], ['stores', 'المتاجر', 'store']],
-  admin:    [['', 'الرئيسية', 'home'], ['carriers', 'الشركات', 'truck'], ['merchants', 'التجار', 'store'], ['profit', 'الأرباح', 'chart'], ['users', 'الحسابات', 'key'], ['data', 'البيانات', 'database']],
-  carrier:  [['', 'الرئيسية', 'home'], ['ships', 'الشحنات', 'truck']],
+  merchant: [
+    { key: '',           label: 'الرئيسية',      icon: 'home' },
+    { key: 'shipments',  label: 'الشحنات',       icon: 'truck' },
+    { key: 'calculator', label: 'حاسبة الأسعار', icon: 'calc' },
+    { key: 'reports',    label: 'التقارير',      icon: 'report' },
+    { key: 'channels',   label: 'قنوات البيع',   icon: 'globe' },
+    { key: 'partners',   label: 'شركاء الشحن',   icon: 'handshake' },
+    { key: 'warehouses', label: 'المستودعات',    icon: 'warehouse' },
+    { label: 'المخزون', icon: 'box', children: [
+      { key: 'inventory', label: 'المنتجات' },
+      { key: 'stock',     label: 'حركة المخزون' },
+    ] },
+    { key: 'automation', label: 'الأتمتة',       icon: 'bolt' },
+    { label: 'المالية', icon: 'wallet', children: [
+      { key: 'wallet',   label: 'المحفظة' },
+      { key: 'invoices', label: 'الفواتير' },
+      { key: 'cod',      label: 'التحصيلات' },
+    ] },
+    { key: 'tickets',    label: 'التذاكر',       icon: 'ticket' },
+    { key: 'settings',   label: 'الإعدادات',     icon: 'gear' },
+  ],
+  admin: [
+    { key: '',          label: 'الرئيسية',    icon: 'home' },
+    { key: 'carriers',  label: 'الشركات',     icon: 'truck' },
+    { key: 'merchants', label: 'التجار',      icon: 'store' },
+    { key: 'profit',    label: 'الأرباح',     icon: 'chart' },
+    { key: 'users',     label: 'الحسابات',    icon: 'key' },
+    { key: 'data',      label: 'البيانات',    icon: 'database' },
+  ],
+  carrier: [
+    { key: '',      label: 'الرئيسية', icon: 'home' },
+    { key: 'ships', label: 'الشحنات',  icon: 'truck' },
+  ],
 };
 
+/** روابط قديمة تبقى تعمل */
+const TAB_ALIASES = {
+  orders: 'shipments',
+  ships: 'shipments',
+  returns: 'shipments',
+  stores: 'channels',
+};
+
+/** كل مفاتيح التبويبات لدور معيّن (مع القوائم الفرعية) */
+const menuKeys = role =>
+  DASHBOARD_MENU[role].flatMap(item =>
+    item.children ? item.children.map(child => child.key) : [item.key]
+  );
+
 const PANELS = { merchant: merchantPanels, admin: adminPanels, carrier: carrierPanels };
+
+const initials = name =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(word => word[0])
+    .join('');
+
+function sidebarHtml(role, tab) {
+  const badges = {
+    shipments: role === 'merchant' ? orders.length : 0,
+    ships:
+      role === 'carrier'
+        ? shipments.filter(s => s.carrierId === currentUser.carrierId && isActive(s)).length
+        : 0,
+    tickets: role === 'merchant' ? tickets.filter(t => t.status === 'open').length : 0,
+  };
+
+  const link = (item, isChild = false) => `
+    <a href="#${role}${item.key ? '-' + item.key : ''}" class="${isChild ? 'sublink' : ''}"
+       ${item.key === tab ? 'aria-current="page"' : ''} title="${item.label}">
+      ${isChild ? '<i class="subdot"></i>' : icon(item.icon)}
+      <span>${item.label}</span>
+      ${badges[item.key] ? `<b class="bdg">${badges[item.key]}</b>` : ''}
+    </a>`;
+
+  const items = DASHBOARD_MENU[role]
+    .map(item => {
+      if (!item.children) return link(item);
+      const open = item.children.some(child => child.key === tab);
+      return `
+      <details class="grp" ${open ? 'open' : ''}>
+        <summary title="${item.label}">${icon(item.icon)}<span>${item.label}</span><b class="chev">${icon('chevron', 16)}</b></summary>
+        ${item.children.map(child => link(child, true)).join('')}
+      </details>`;
+    })
+    .join('');
+
+  return `
+    <div class="sb-head">
+      <a class="sb-logo" href="#home">
+        <i>${svgIcon('<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>', 20)}</i>
+        <span>شحنتي</span>
+      </a>
+      <button class="sb-collapse" id="sbCollapse" aria-label="طي القائمة">${icon('collapse', 18)}</button>
+    </div>
+    <nav class="sb-nav" aria-label="قائمة اللوحة">${items}</nav>
+    <div class="sb-user">
+      <span class="av">${escapeHtml(initials(currentUser.name))}</span>
+      <div class="sb-who">
+        <b>${escapeHtml(currentUser.name)}</b>
+        <small dir="ltr">${escapeHtml(currentUser.email)}</small>
+      </div>
+      <button class="sb-out" id="logout" title="تسجيل الخروج" aria-label="تسجيل الخروج">${icon('logout', 18)}</button>
+    </div>`;
+}
+
+function topbarHtml(role) {
+  const unread = notifications.filter(n => !n.read).length;
+  const merchantTools =
+    role === 'merchant'
+      ? `
+      <button class="tb-btn pri" id="topupOpen">${icon('plus', 16)}<span>شحن الحساب</span></button>
+      <span class="tb-chip" title="رصيد المحفظة">${icon('wallet', 16)}<b class="n">${formatSar(walletBalance())}</b></span>
+      <button class="tb-chip gold" id="rewardsOpen" title="رصيد المكافآت">${icon('star', 16)}<span>المكافآت</span><b class="n">${formatSar(rewards.points * POINT_VALUE)}</b></button>
+      <button class="tb-ic gift" id="giftOpen" aria-label="ادعُ تاجراً">${icon('gift', 20)}</button>`
+      : '';
+
+  const notificationItems =
+    notifications.length && role === 'merchant'
+      ? notifications
+          .map(
+            n => `
+        <div class="nt ${n.read ? '' : 'new'}">
+          <span class="nt-ic">${icon(n.icon, 18)}</span>
+          <div><p>${n.text}</p><small>${n.time}</small></div>
+        </div>`
+          )
+          .join('')
+      : '<p class="note center" style="padding:18px">لا توجد إشعارات جديدة</p>';
+
+  return `
+    <button class="tb-ic tb-menu" id="sbOpen" aria-label="فتح القائمة">${icon('menu', 22)}</button>
+    <div class="tb-tools">
+      ${merchantTools}
+      ${languageButton()}
+      <div class="pop-wrap">
+        <button class="tb-ic" id="bellBtn" aria-label="الإشعارات" aria-expanded="false">
+          ${icon('bell', 20)}${unread && role === 'merchant' ? `<i class="dot">${unread}</i>` : ''}
+        </button>
+        <div class="pop bell-pop" id="bellPop" hidden>
+          <div class="pop-h"><b>الإشعارات</b>${unread ? '<button class="linkbtn" id="markRead">تحديد الكل كمقروء</button>' : ''}</div>
+          ${notificationItems}
+        </div>
+      </div>
+      <span class="tb-av" title="${escapeHtml(currentUser.name)}">${escapeHtml(initials(currentUser.name))}</span>
+    </div>`;
+}
 
 function renderDashboard(role, tab) {
   dashboardState.role = role;
   dashboardState.tab = tab;
 
-  // أرقام صغيرة بجانب التبويبات
-  const badges = {
-    orders: role === 'merchant' ? orders.length : 0,
-    ships:
-      role === 'carrier'
-        ? shipments.filter(s => s.carrierId === currentUser.carrierId && isActive(s)).length
-        : 0,
-  };
-
-  $('#side').innerHTML = DASHBOARD_MENU[role]
-    .map(
-      ([key, label, iconName]) => `
-    <a href="#${role}${key ? '-' + key : ''}" ${key === tab ? 'aria-current="page"' : ''}>
-      ${icon(iconName)}<span>${label}</span>${badges[key] ? `<i>${badges[key]}</i>` : ''}
-    </a>`
-    )
-    .join('');
+  const shell = $('#shell');
+  shell.classList.toggle('collapsed', dashboardState.collapsed);
+  shell.classList.remove('open');
+  $('#side').innerHTML = sidebarHtml(role, tab);
+  $('#topbar').innerHTML = topbarHtml(role);
 
   dashboardState.afterRender = null; // يضبطه التبويب إن احتاج رسماً بعد الإظهار (مثل الرسوم البيانية)
   $('#pane').innerHTML = PANELS[role][tab]();
@@ -581,6 +588,93 @@ function renderDashboard(role, tab) {
 }
 
 const refreshDashboard = () => renderDashboard(dashboardState.role, dashboardState.tab);
+
+/* =====================================================================
+ * أدوات الشريط العلوي: الإشعارات، المكافآت، الهدية، شحن الحساب
+ * ===================================================================== */
+
+function toggleCollapse() {
+  dashboardState.collapsed = !dashboardState.collapsed;
+  $('#shell').classList.toggle('collapsed', dashboardState.collapsed);
+}
+
+function toggleBell() {
+  const pop = $('#bellPop');
+  pop.hidden = !pop.hidden;
+  $('#bellBtn').setAttribute('aria-expanded', !pop.hidden);
+}
+
+function markNotificationsRead() {
+  notifications.forEach(n => (n.read = true));
+  refreshDashboard();
+}
+
+function showRewards() {
+  const value = rewards.points * POINT_VALUE;
+  $('#mbody').innerHTML = `
+    <div class="ch"><h2>رصيد المكافآت</h2><button class="x" data-close aria-label="إغلاق">✕</button></div>
+    <div class="reward-hero">
+      <span>${icon('star', 30)}</span>
+      <b class="n">${rewards.points} نقطة</b>
+      <small>تساوي ${formatSar(value)}</small>
+    </div>
+    <ul class="ticks">
+      <li>تحصل على ${POINTS_PER_SHIPMENT} نقاط مع كل شحنة</li>
+      <li>كل 10 نقاط = 1 ريال يُضاف لمحفظتك</li>
+      <li>50 ريالاً لك ولكل تاجر تدعوه</li>
+    </ul>
+    <button class="pri big" id="redeemPoints" ${rewards.points < 10 ? 'disabled' : ''}>تحويل ${formatSar(value)} إلى المحفظة</button>`;
+  openModal();
+}
+
+function redeemPoints() {
+  const value = rewards.points * POINT_VALUE;
+  addLedgerEntry('topup', 'تحويل نقاط المكافآت', value);
+  rewards.points = 0;
+  closeModal();
+  refreshDashboard();
+  toast(`أُضيف ${formatSar(value)} إلى محفظتك`);
+}
+
+function showGift() {
+  $('#mbody').innerHTML = `
+    <div class="ch"><h2>ادعُ تاجراً واربح</h2><button class="x" data-close aria-label="إغلاق">✕</button></div>
+    <div class="reward-hero gift">
+      <span>${icon('gift', 30)}</span>
+      <b>50 ر.س لك و50 ر.س له</b>
+      <small>بعد أول 10 شحنات للتاجر الذي تدعوه</small>
+    </div>
+    <label class="lab">رمز الدعوة الخاص بك</label>
+    <div class="copybox"><code dir="ltr">${rewards.referralCode}</code><button data-copy="${rewards.referralCode}">نسخ</button></div>
+    <label class="lab" style="margin-top:12px">أو أرسل الرابط</label>
+    <div class="copybox"><code dir="ltr">shahnati.sa/r/${rewards.referralCode}</code><button data-copy="https://shahnati.sa/r/${rewards.referralCode}">نسخ</button></div>`;
+  openModal();
+}
+
+function showTopupPicker() {
+  $('#mbody').innerHTML = `
+    <div class="ch"><h2>شحن الحساب</h2><button class="x" data-close aria-label="إغلاق">✕</button></div>
+    <p class="note" style="margin:0 0 12px">رصيدك الحالي: <b>${formatSar(walletBalance())}</b></p>
+    <div class="amounts">${TOPUP_AMOUNTS.map(a => `<button data-topup="${a}"><b class="n">${a}</b><small>ر.س</small></button>`).join('')}</div>
+    <label class="lab" for="customAmount">أو أدخل مبلغاً آخر</label>
+    <div class="copybox"><input id="customAmount" type="number" min="50" step="50" placeholder="مثلاً 750" dir="ltr"><button class="pri" id="customTopup">متابعة</button></div>`;
+  openModal();
+}
+
+function customTopup() {
+  const amount = Number($('#customAmount').value);
+  if (!amount || amount < 50) return toast('أقل مبلغ للشحن 50 ر.س');
+  showTopup(amount);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('تم النسخ');
+  } catch {
+    toast('المتصفح منع النسخ');
+  }
+}
 
 /* =====================================================================
  * نافذة مقارنة الأسعار وإصدار البوليصة
@@ -595,7 +689,9 @@ function renderRateSheet() {
   const withIssues = selected.filter(hasAddressIssues).length;
   const sortBy = dashboardState.filters.sort;
 
-  const offers = CARRIERS.filter(carrier => carrier.active).map(carrier => ({
+  const offers = CARRIERS.filter(
+    carrier => carrier.active && !disabledCarriers.has(carrier.id)
+  ).map(carrier => ({
     carrier,
     total: selected.reduce((sum, order) => sum + quotePrice(carrier, order).sell, 0),
     available: !needsCod || carrier.supportsCod,
@@ -712,10 +808,12 @@ function issueShipments() {
       status: 0,
       price: quotePrice(carrier, order).sell,
       margin: carrier.margin, // يُحفظ الهامش وقت الإصدار
+      createdAt: TODAY,
+      warehouse: order.warehouse || 'wh1',
       addressIssue: hasAddressIssues(order),
       phone: order.phone,
       cod: order.cod,
-      date: '28 نوفمبر',
+      date: formatDate(TODAY),
     });
   });
 
@@ -724,6 +822,7 @@ function issueShipments() {
     .slice(0, selected.length)
     .forEach(s => addLedgerEntry('charge', `شحنة ${s.awb} · ${carrier.name}`, -s.price));
 
+  rewards.points += POINTS_PER_SHIPMENT * selected.length; // نقاط المكافآت
   orders = orders.filter(order => !selectedOrderIds.has(order.id));
   selectedOrderIds.clear();
   pickedCarrierId = null;

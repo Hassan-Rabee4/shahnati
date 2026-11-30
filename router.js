@@ -4,7 +4,8 @@
  * يُحمَّل أخيراً لأنه يستخدم دوال كل الملفات السابقة.
  *
  * الروابط:
- *   #home  #calc  #track  #login  #register         صفحات عامة
+ *   #home  #calc  #track                             صفحات عامة
+ *   #login  #register  #verify  #forgot              صفحات الحساب
  *   #merchant  #admin  #carrier                      لوحات محمية
  *   #merchant-orders                                 لوحة ← تبويب
  */
@@ -14,8 +15,11 @@ const PUBLIC_PAGES = {
   calc: renderCalculator,
   track: () => renderTracking($('#tn').value.trim()),
   login: renderLogin,
-  register: () => {},
+  register: renderRegister,
+  verify: renderVerify,
+  forgot: renderForgot,
 };
+const AUTH_PAGES = ['login', 'register', 'verify', 'forgot'];
 const DASHBOARDS = ['merchant', 'admin', 'carrier'];
 
 /** الانتقال إلى صفحة (يعيد الرسم حتى لو كان الرابط نفسه) */
@@ -51,13 +55,16 @@ function guard({ page, tab }) {
     toast('ليس لديك صلاحية لهذه الصفحة');
     return redirect(currentUser.role);
   }
-  // مسجّل ويفتح صفحة الدخول أو التسجيل → لوحته
-  if ((page === 'login' || page === 'register') && currentUser) {
+  // مسجّل ويفتح صفحات الحساب → لوحته
+  if (AUTH_PAGES.includes(page) && currentUser) {
     return redirect(currentUser.role);
   }
-  // تبويب غير موجود → رئيسية اللوحة
-  if (isDashboard && !DASHBOARD_MENU[page].some(([key]) => key === tab)) {
-    return { page, tab: '' };
+  // صفحة التحقق بلا بريد بانتظار التأكيد → التسجيل
+  if (page === 'verify' && !authState.email) return redirect('register');
+  if (isDashboard) {
+    const resolved = TAB_ALIASES[tab] ?? tab;
+    if (!menuKeys(page).includes(resolved)) return { page, tab: '' }; // تبويب غير موجود → الرئيسية
+    return { page, tab: resolved };
   }
   return { page, tab };
 }
@@ -65,17 +72,20 @@ function guard({ page, tab }) {
 function route() {
   const { page, tab } = guard(parseHash());
   const isDashboard = DASHBOARDS.includes(page);
-  const sectionId = 'v-' + (isDashboard ? 'app' : page);
+  const isAuth = AUTH_PAGES.includes(page);
+  const sectionId = 'v-' + (isDashboard ? 'app' : isAuth ? 'auth' : page);
 
   renderHeader();
   closeModal();
 
   // إظهار القسم المطلوب فقط
-  document.querySelectorAll('#v-home, main > section').forEach(section => {
+  document.querySelectorAll('#v-home, #v-app, main > section').forEach(section => {
     section.hidden = section.id !== sectionId;
   });
-  $('main').hidden = page === 'home';
+  $('main').hidden = page === 'home' || isDashboard;
+  if (!isAuth) hideDemoInbox();
   document.body.classList.toggle('inapp', isDashboard);
+  document.body.classList.toggle('authpage', isAuth);
   document.body.classList.toggle('home', page === 'home');
 
   // تمييز الرابط الحالي في القائمة العلوية
@@ -206,6 +216,17 @@ const CLICK_BY_ID = {
   },
   issue: issueShipments,
   logout,
+  // هيكل اللوحة
+  sbCollapse: toggleCollapse,
+  sbOpen: () => $('#shell').classList.add('open'),
+  sbBackdrop: () => $('#shell').classList.remove('open'),
+  bellBtn: toggleBell,
+  markRead: markNotificationsRead,
+  rewardsOpen: showRewards,
+  redeemPoints,
+  giftOpen: showGift,
+  topupOpen: showTopupPicker,
+  customTopup,
   // المحفظة
   invoiceBtn: showInvoice,
   printInvoice,
@@ -228,6 +249,7 @@ const CLICK_BY_DATA = {
     renderRateSheet();
   },
   demoAccount: value => fillDemoAccount(Number(value)),
+  copy: copyText,
   store: value => connectStore(Number(value)),
   label: showLabel,
   print: awb => printLabels([awb]),
@@ -249,6 +271,13 @@ const CLICK_BY_DATA = {
 };
 
 function handleClick(event) {
+  // إغلاق النوافذ المنبثقة عند الضغط خارجها
+  document.querySelectorAll('.pop:not([hidden])').forEach(pop => {
+    if (!pop.parentElement.contains(event.target)) pop.hidden = true;
+  });
+  // اختيار رابط من القائمة الجانبية على الجوال يغلقها
+  if (event.target.closest('.sb a')) $('#shell')?.classList.remove('open');
+
   const target = event.target.closest('button, .offer');
   if (!target) return;
 

@@ -149,8 +149,15 @@ function qrSvg(text, size = 132) {
 }
 
 function showInvoice() {
-  const lines = ledger.filter(e => e.type === 'charge');
-  const total = lines.reduce((sum, e) => sum - e.amount, 0); // الأسعار شاملة الضريبة
+  const lines = ledger
+    .filter(e => e.type === 'charge')
+    .map(e => ({ label: e.label, amount: -e.amount }));
+  renderInvoice(lines, 'INV-2026-11-0042', new Date().toLocaleDateString('ar-SA-u-nu-latn'));
+}
+
+/** يرسم فاتورة ضريبية لأي بنود {label, amount} (المبالغ شاملة الضريبة) */
+function renderInvoice(lines, number, dateLabel) {
+  const total = lines.reduce((sum, e) => sum + e.amount, 0);
   const subtotal = total / (1 + VAT_RATE);
   const vat = total - subtotal;
   const issuedAt = new Date().toISOString().slice(0, 19) + 'Z';
@@ -168,7 +175,7 @@ function showInvoice() {
       <div class="inv-h">
         <div>
           <b>فاتورة ضريبية مبسطة</b>
-          <small>رقم الفاتورة: INV-2026-11-0042 · ${new Date().toLocaleDateString('ar-SA-u-nu-latn')}</small>
+          <small>رقم الفاتورة: ${number} · ${dateLabel}</small>
         </div>
         ${qr}
       </div>
@@ -179,7 +186,7 @@ function showInvoice() {
       </dl>
       <table class="dbt">
         <thead><tr><th>الخدمة</th><th>المبلغ</th></tr></thead>
-        <tbody>${lines.map(e => `<tr><td>${escapeHtml(e.label)}</td><td class="n">${formatSar(-e.amount)}</td></tr>`).join('')}</tbody>
+        <tbody>${lines.map(e => `<tr><td>${escapeHtml(e.label)}</td><td class="n">${formatSar(e.amount)}</td></tr>`).join('')}</tbody>
       </table>
       <div class="inv-t">
         <span>الإجمالي قبل الضريبة</span><b class="n">${formatSar(subtotal)}</b>

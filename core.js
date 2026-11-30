@@ -106,6 +106,8 @@ const STORES = [
   { name: 'زد',          connected: true },
   { name: 'Shopify',     connected: false },
   { name: 'WooCommerce', connected: false },
+  { name: 'Trendyol',    connected: false },
+  { name: 'OpenCart',    connected: false },
 ];
 
 // prettier-ignore
